@@ -24,6 +24,10 @@ export async function onRequestGet({ request, env }) {
     checkins = rows.results || [];
   }
 
+  const recoveryGoal = await env.DB.prepare(
+    "SELECT focus, goal, updated_at FROM user_recovery_goals WHERE user_id = ?"
+  ).bind(user.id).first();
+
   const progress = await env.DB.prepare(
     "SELECT category, progress_status, share_publicly, created_at, updated_at FROM community_progress_reports WHERE user_id = ? ORDER BY category"
   ).bind(user.id).all();
@@ -42,6 +46,7 @@ export async function onRequestGet({ request, env }) {
       mobile: profile?.mobile_number || "",
       created_at: profile?.created_at || null
     },
+    recovery_goal: recoveryGoal ? { focus: recoveryGoal.focus, goal: recoveryGoal.goal, updated_at: recoveryGoal.updated_at } : null,
     checkins,
     community_progress_reports: progress.results || [],
     community_messages: messages.results || [],
