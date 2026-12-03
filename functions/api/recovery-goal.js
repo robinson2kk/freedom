@@ -17,7 +17,8 @@ export async function onRequestPut({ request, env }) {
   if (!user) return json({ error: "Please sign in." }, 401);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid goal details." }, 400); }
-  const focus = String(body.focus || "");
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid goal details." }, 400);
+  const focus = typeof body.focus === "string" ? body.focus : "";
   const goal = typeof body.goal === "string" ? body.goal.trim() : "";
   if (!FOCI.has(focus)) return json({ error: "Choose a valid recovery focus." }, 400);
   if (goal.length > 140) return json({ error: "Keep your goal to 140 characters or fewer." }, 400);
