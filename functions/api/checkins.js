@@ -27,6 +27,7 @@ export async function onRequestPost({ request, env }) {
   if (!user) return json({ error: "Please sign in." }, 401);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid entry." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid entry." }, 400);
   const category = String(body.category || "");
   const eventType = String(body.event_type || "");
   const logDate = String(body.log_date || "");
