@@ -61,6 +61,7 @@ export async function onRequestDelete({ request, env }) {
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid request." }, 400);
   const password = String(body.password || "");
   if (!password || password.length > 128) {
     return json({ error: "Enter your current password to confirm deletion." }, 400);
