@@ -1,4 +1,4 @@
-const CACHE_NAME = "freedom-public-v2";
+const CACHE_NAME = "freedom-public-v3";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [
   "/", "/index.html", "/offline.html", "/help.html", "/urge.html",
