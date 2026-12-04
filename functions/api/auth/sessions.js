@@ -24,6 +24,7 @@ export async function onRequestDelete({ request, env }) {
   if (!user) return json({ error: "Please sign in to manage sessions." }, 401);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Please select a session." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Please select a session." }, 400);
   const id = String(body.id || "");
   if (!/^[a-f0-9]{32}$/.test(id)) return json({ error: "Invalid session." }, 400);
   const token = getCookie(request, "freedom_session");
