@@ -3,6 +3,7 @@ export async function onRequestPost({ request, env }) {
   if (!secureHeaders(request)) return json({ error: "Request origin could not be verified." }, 403);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Please submit valid form data." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Please submit valid form data." }, 400);
   const email = String(body.email || "").trim().toLowerCase();
   const password = String(body.password || "");
   if (!email || email.length > 254 || !password || password.length > 128) return json({ error: "Check your email and password." }, 400);
