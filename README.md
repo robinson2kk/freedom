@@ -41,8 +41,9 @@ npx wrangler pages dev .
 For full local API testing, configure a local D1 database and Workers AI binding using Cloudflare's current Pages documentation.
 
 ## Privacy and safety
-- Guest check-ins and companion goals are stored in the visitor's browser.
-- Signed-in check-ins are stored in the existing private D1 account.
+- Guest check-ins and recovery goals are stored in the visitor's browser.
+- Signed-in check-ins and recovery goals are stored in the existing private D1 account; signed-in goals sync across devices.
+- Account data export includes the signed-in recovery goal; guest-only data remains on the device.
 - Ruby chat history is held in the page while open and is not persisted by the FREEDOM endpoint; Cloudflare Workers AI processes prompts to generate replies.
 - Feedback is stored in D1 for authorised administrator review.
 - FREEDOM is educational self-help, not diagnosis, treatment or emergency care.
