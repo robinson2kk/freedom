@@ -2,6 +2,7 @@ import { json, secureHeaders, randomHex, sha256, currentUser } from "./_lib.js";
 export async function onRequestPost({request,env}) {
  if(!secureHeaders(request)) return json({error:"Request origin could not be verified."},403);
  let body; try{body=await request.json()}catch{return json({error:"Please check the form and try again."},400)}
+ if(!body||typeof body!=="object"||Array.isArray(body))return json({error:"Please check the form and try again."},400)
  const rating=Number(body.rating),type=String(body.feedback_type||""),message=String(body.message||"").trim();
  const email=String(body.contact_email||"").trim().slice(0,254),page=String(body.page_path||"").slice(0,160);
  const allowed=["website","recovery-tools","ruby-ai","bug-report","suggestion","other"];
