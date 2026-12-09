@@ -3,6 +3,7 @@ const clean=(v,max=500)=>String(v??"").trim().slice(0,max);
 export async function onRequestPost({request,env}){
  if(!secureHeaders(request))return json({error:"Request origin could not be verified."},403);
  let b;try{b=await request.json()}catch{return json({error:"Please check the form and try again."},400)}
+ if(!b||typeof b!=="object"||Array.isArray(b))return json({error:"Please check the form and try again."},400)
  if(clean(b.website,200))return json({ok:true,message:"Application received."});
  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
  const salt=env.RUBY_RATE_SALT||"freedom-public";
