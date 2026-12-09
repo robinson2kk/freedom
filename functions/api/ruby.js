@@ -41,6 +41,7 @@ async function allowRequest(request, env) {
 export async function onRequestPost({request,env}) {
  if(!secureHeaders(request)) return json({error:"Request origin could not be verified."},403);
  let body; try{body=await request.json()}catch{return json({error:"Please send a valid message."},400)}
+ if(!body||typeof body!=="object"||Array.isArray(body))return json({error:"Please send a valid message."},400)
  const message=String(body.message||"").trim();
  const focusLabels={pornography:"pornography use or compulsive sexual behaviour",smoking:"smoking or nicotine use",alcohol:"alcohol use",gambling:"gambling",gaming:"gaming or screen habits",digital:"social media or digital habits"};
  const focus=focusLabels[String(body.focus||"")]||null;
