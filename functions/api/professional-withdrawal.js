@@ -3,6 +3,7 @@ const clean=(v,n=300)=>String(v??"").trim().slice(0,n);
 export async function onRequestPost({request,env}){
  if(!secureHeaders(request))return json({error:"Request origin could not be verified."},403);
  let b;try{b=await request.json()}catch{return json({error:"Please check the form."},400)}
+ if(!b||typeof b!=="object"||Array.isArray(b))return json({error:"Please check the form."},400)
  if(clean(b.website,200))return json({ok:true,message:"If an application matches those details, the request has been recorded for manual review."});
  const name=clean(b.fullName,100),email=clean(b.email,254).toLowerCase(),reason=clean(b.reason,1000);
  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Enter your full name and a valid application email address."},400);
