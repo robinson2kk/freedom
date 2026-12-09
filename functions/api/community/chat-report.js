@@ -4,6 +4,7 @@ export async function onRequestPost({ request, env }) {
   const user=await currentUser(request,env);
   if (!user) return json({error:"Please sign in to report a message."},401);
   let body; try { body=await request.json(); } catch { return json({error:"Invalid report."},400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({error:"Invalid report."},400);
   const messageId=String(body.message_id||"").slice(0,80);
   const reason=String(body.reason||"").trim().slice(0,300);
   if (!messageId || reason.length<3) return json({error:"Choose a reason for reporting this message."},400);
