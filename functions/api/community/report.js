@@ -7,6 +7,7 @@ export async function onRequestPost({ request, env }) {
   const user = await currentUser(request,env);
   if (!user) return json({error:"Please sign in to share an optional community progress report."},401);
   let body; try { body=await request.json(); } catch { return json({error:"Invalid report."},400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({error:"Invalid report."},400);
   const category=String(body.category||""), status=String(body.progress_status||"");
   if (!categories.includes(category) || !statuses.includes(status)) return json({error:"Choose a valid category and progress status."},400);
   await env.DB.prepare("INSERT INTO community_progress_reports(user_id,category,progress_status,share_publicly) VALUES(?,?,?,1) ON CONFLICT(user_id,category) DO UPDATE SET progress_status=excluded.progress_status,share_publicly=1,updated_at=datetime('now')").bind(user.id,category,status).run();
